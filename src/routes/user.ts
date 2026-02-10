@@ -3,6 +3,7 @@ import prisma from "../lib/prisma.js";
 import jwt from "jsonwebtoken";
 import * as z from "zod";
 import bcrypt from 'bcrypt';
+import { userMiddleware, type authRequest } from "../middlewares/middleware.js";
 
 const router = Router();
 
@@ -97,6 +98,28 @@ router.post("/signin", async (req, res) => {
         message: 'Signin successful',
         token: token
     });
+})
+
+router.get("/my-coupons", userMiddleware, async (req: authRequest, res) => {
+    const userId = req.user!.userId;
+
+    const response = await prisma.couponClaim.findMany({
+        where: {
+            userId: userId
+        },
+        select: {
+            coupon: {
+                select: {
+                    code: true
+                }
+            }
+        }
+    })
+
+    return res.status(200).json({
+        response
+    })
+
 })
 
 export default router;

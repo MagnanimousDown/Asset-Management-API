@@ -35,6 +35,9 @@ Returns all coupons with remaining quantity > 0 (protected route)
 `POST /api/buy-coupon/:couponId` - 
 Allows an authenticated user to claim a coupon (protected route)
 
+`GET /api/my-coupons` -
+Returns list of all the coupons bought my a specific user
+
 ## Business Rules
 
 - A user can claim a specific coupon only once
