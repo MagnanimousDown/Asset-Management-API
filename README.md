@@ -68,6 +68,7 @@ Both application-level checks and database constraints are used to ensure correc
 
 ## Environment Variables
 *Create a .env file:*
+
 `DATABASE_URL="postgresql://postgres:postgres@localhost:5432/assetdb"`
 
 `JWT_SECRET="your_jwt_secret"`
